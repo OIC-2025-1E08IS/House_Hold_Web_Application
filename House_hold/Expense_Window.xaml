@@ -1,0 +1,71 @@
+﻿<Window x:Class="House_hold.Expense_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:House_hold"
+        mc:Ignorable="d"
+        Title="Expense_Window" Height="500" Width="800">
+    <Window.Resources>
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"></Setter>
+            <Setter Property="Background" Value="#ee2266"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"></ContentPresenter>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#ff447f"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#cc1e5a"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border BorderBrush="Black" BorderThickness="2" CornerRadius="8" Margin="50 10 50 10">
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="100"></RowDefinition>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="Main_Balance_TextBox" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="0" FontWeight="Bold" FontSize="22"  Grid.ColumnSpan="2"  Margin="232,10,0,40" Grid.RowSpan="2"/>
+            <Label Content="支出金額　"  Grid.Row="1" Grid.Column="0" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right"  VerticalAlignment="Top" Margin="0,15,10,0"/>
+            <Border CornerRadius="10" BorderBrush="#ee2266" BorderThickness="2" Padding="5" HorizontalAlignment="Left" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" Margin="18,11,0,0" >
+                <TextBox x:Name="Expense_TextBox"  TextWrapping="Wrap" Width="150" Height="25" FontSize="16" Background="Transparent" BorderThickness="0"/>
+            </Border>
+
+            <!--   
+         <Calendar x:Name="Mycalendar" DisplayDate="{Binding TodayDate}" SelectedDate="{Binding SelectedDate}" Grid.Column="1" HorizontalAlignment="Left"  Grid.Row="3" Margin="10,0,0,10" Width="180" />
+         
+         -->
+
+            <DatePicker x:Name="SelectDate" Width="150" Height="35" FontSize="16" BorderBrush="#ee2266" BorderThickness="2"  Grid.Column="1" Grid.Row="3" Margin="25,10,173,5"></DatePicker>
+            <Label Content="支出の内容　" HorizontalAlignment="Right" Grid.Row="2" Grid.Column="0" FontSize="16" FontWeight="Bold"  VerticalAlignment="Center"  />
+            <Border CornerRadius="10" BorderBrush="#ee2266" BorderThickness="2" Padding="5" Grid.Column="1"  Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18,11,0,0">
+                <TextBox x:Name="Expense_Memo"   TextWrapping="Wrap"  Width="150" FontSize="16" Height="25" Background="Transparent" BorderThickness="0"/>
+            </Border>
+
+
+            <Button x:Name="Back_btn" Content="戻る" Style="{StaticResource RoundedButtonStyle}" Grid.Column="0"  Grid.Row="4" Width="100" Height="40" FontSize="16"  HorizontalAlignment="Right" Click="Back_btn_Click"/>
+            <Button x:Name="Confirm_btn" Content="確定" Style="{StaticResource RoundedButtonStyle}" Grid.Column="1"  Grid.Row="4" Width="100" Height="40" FontSize="16" HorizontalAlignment="Left"  Margin="18,30,0,30" Click="Confirm_btn_Click" />
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,24 @@
+﻿<Window x:Class="House_hold.Details_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:House_hold"
+        mc:Ignorable="d"
+        Title="Details_Window" Height="450" Width="800">
+    <Border BorderBrush="Black" BorderThickness="2" CornerRadius="8" Margin="50 10 50 10">
+        <Grid>
+           
+            <DataGrid x:Name="Details" AutoGenerateColumns="False" CanUserAddRows="False" Width="600" Height="300" Margin="30">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="日付" Binding="{Binding date, StringFormat=d}" Width="*"/>
+                    <DataGridTextColumn Header="収入/支出" Binding="{Binding type}" Width="*"/>
+                    <DataGridTextColumn Header="金額" Binding="{Binding amount}" Width="*"/>
+                    <DataGridTextColumn Header="残高" Binding="{Binding balance}" Width="*"/>
+                    
+                </DataGrid.Columns>
+                
+            </DataGrid>
+        </Grid>
+    </Border>
+</Window>
